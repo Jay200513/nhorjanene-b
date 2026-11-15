@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Cosmetics | Nhorjanene Beauty</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body data-page="products">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero compact-hero">
+      <div class="container centered">
+        <span class="eyebrow">THE BEAUTY COLLECTION</span>
+        <h1>Find Your Perfect <em>Glow.</em></h1>
+        <p>
+          Explore our cosmetics, discover beautiful shades,
+          and add your favorites to your beauty bag.
+        </p>
+      </div>
+    </section>
+
+    <section class="section shop-section">
+      <div class="container">
+
+        <div class="shop-toolbar">
+          <div class="shop-search">
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="catalog-search"
+              placeholder="Search makeup, lipstick, blush..."
+              aria-label="Search products"
+            >
+          </div>
+
+          <select id="sort-products" aria-label="Sort products">
+            <option value="default">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="filter-buttons" id="category-filters">
+          <button class="filter-btn active" data-category="all">
+            All Products
+          </button>
+
+          <button class="filter-btn" data-category="face">
+            Face Makeup
+          </button>
+
+          <button class="filter-btn" data-category="eyes">
+            Eye Makeup
+          </button>
+
+          <button class="filter-btn" data-category="lips">
+            Lip Products
+          </button>
+
+          <button class="filter-btn" data-category="essentials">
+            Makeup Essentials
+          </button>
+        </div>
+
+        <div class="catalog-heading">
+          <h2>Our Collection</h2>
+          <span id="product-count">18 products</span>
+        </div>
+
+        <div id="all-products" class="product-grid"></div>
+
+        <div id="no-products" class="empty-state" hidden>
+          <h3>No products found</h3>
+          <p>Try another search or select a different category.</p>
+          <button class="btn btn-primary" id="clear-filters">
+            Show All Products
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="shop-bottom-banner">
+      <div class="container centered">
+        <span class="eyebrow">YOUR BEAUTY, YOUR CHOICE</span>
+        <h2>Every Shade Tells a Story.</h2>
+        <p>Choose the colors that feel most like you.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
