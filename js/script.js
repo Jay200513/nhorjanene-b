@@ -670,11 +670,20 @@ function socialLinks() {
     tiktok: "TikTok"
   };
 
+  const icons = {
+    facebook: "fa-brands fa-facebook",
+    instagram: "fa-brands fa-instagram",
+    youtube: "fa-brands fa-youtube",
+    tiktok: "fa-brands fa-tiktok"
+  };
+
   return Object.entries(STORE.socials)
     .map(([key, url]) => `
       <a href="${url}" target="_blank"
-         rel="noopener noreferrer">
-        ${labels[key]}
+         rel="noopener noreferrer"
+         class="social-${key}">
+        <i class="${icons[key]}" aria-hidden="true"></i>
+        <span>${labels[key]}</span>
       </a>
     `)
     .join("");
