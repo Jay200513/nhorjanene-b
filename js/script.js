@@ -662,6 +662,7 @@ function setProductImage(img, product, shade = null) {
 // 6. SHARED NAVIGATION + FOOTER
 // -------------------------------------------------------
 
+
 function socialLinks() {
   const labels = {
     facebook: "Facebook",
@@ -671,23 +672,26 @@ function socialLinks() {
   };
 
   const icons = {
-    facebook: "fa-brands fa-facebook",
-    instagram: "fa-brands fa-instagram",
-    youtube: "fa-brands fa-youtube",
-    tiktok: "fa-brands fa-tiktok"
+    facebook: "fa-facebook",
+    instagram: "fa-instagram",
+    youtube: "fa-youtube",
+    tiktok: "fa-tiktok"
   };
 
   return Object.entries(STORE.socials)
     .map(([key, url]) => `
-      <a href="${url}" target="_blank"
+      <a href="${url}"
+         target="_blank"
          rel="noopener noreferrer"
          class="social-${key}">
-        <i class="${icons[key]}" aria-hidden="true"></i>
+        <i class="fa-brands ${icons[key]}"
+           aria-hidden="true"></i>
         <span>${labels[key]}</span>
       </a>
     `)
     .join("");
 }
+
 
 function renderHeader() {
   const target = document.getElementById("site-header");
@@ -824,12 +828,9 @@ function renderFooter() {
 
             <p>${STORE.location}</p>
 
-            ${Object.entries(STORE.socials).map(([name, url]) => `
-              <a href="${url}" target="_blank"
-                 rel="noopener noreferrer">
-                ${name.charAt(0).toUpperCase() + name.slice(1)}
-              </a>
-            `).join("")}
+            <div class="footer-social-links">
+  ${socialLinks()}
+</div>
           </div>
         </div>
 
@@ -1980,97 +1981,27 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 });
 
+// SOCIAL MEDIA INITIALIZATION
 
-// =======================================================
-// SOCIAL MEDIA ICON FIX
-// =======================================================
+if (!document.querySelector('link[href*="font-awesome"]')) {
+  const iconLibrary = document.createElement("link");
 
-function socialLinks() {
-  const labels = {
-    facebook: "Facebook",
-    instagram: "Instagram",
-    youtube: "YouTube",
-    tiktok: "TikTok"
-  };
+  iconLibrary.rel = "stylesheet";
+  iconLibrary.href =
+    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css";
 
-  const icons = {
-    facebook: `
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewBox="0 0 24 24"
-           width="20" height="20"
-           fill="#1877F2"
-           aria-hidden="true"
-           style="display:inline-block;flex-shrink:0;">
-        <path d="M24 12.073C24 5.405 18.627 0 12 0S0
-          5.405 0 12.073C0 18.1 4.388 23.094 10.125
-          24v-8.437H7.078v-3.49h3.047V9.413c0-3.025
-          1.792-4.697 4.533-4.697 1.312 0 2.686.235
-          2.686.235v2.953h-1.513c-1.491 0-1.956.931
-          -1.956 1.887v2.282h3.328l-.532 3.49h-2.796
-          V24C19.612 23.094 24 18.1 24 12.073z"/>
-      </svg>
-    `,
-
-    instagram: `
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewBox="0 0 24 24"
-           width="20" height="20"
-           fill="none"
-           stroke="#E4405F"
-           stroke-width="2"
-           aria-hidden="true"
-           style="display:inline-block;flex-shrink:0;">
-        <rect x="2" y="2" width="20" height="20" rx="6"/>
-        <circle cx="12" cy="12" r="4.5"/>
-        <circle cx="18" cy="6" r="1"
-                fill="#E4405F" stroke="none"/>
-      </svg>
-    `,
-
-    youtube: `
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewBox="0 0 24 24"
-           width="20" height="20"
-           aria-hidden="true"
-           style="display:inline-block;flex-shrink:0;">
-        <rect x="1" y="4" width="22" height="16"
-              rx="5" fill="#FF0000"/>
-        <path d="M10 8L16 12L10 16Z" fill="#FFFFFF"/>
-      </svg>
-    `,
-
-    tiktok: `
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewBox="0 0 24 24"
-           width="20" height="20"
-           fill="#000000"
-           aria-hidden="true"
-           style="display:inline-block;flex-shrink:0;">
-        <path d="M16.6 2c.4 2.5 1.8 4 4.4 4.2v3.6
-          a9 9 0 0 1-4.4-1.3V16a6 6 0 1 1-6-6v3.7
-          a2.4 2.4 0 1 0 2.4 2.4V2z"/>
-      </svg>
-    `
-  };
-
-  return Object.entries(STORE.socials)
-    .map(([key, url]) => `
-      <a href="${url}"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="social-${key}"
-         style="
-           display:inline-flex;
-           align-items:center;
-           justify-content:center;
-           gap:8px;
-         ">
-
-        ${icons[key] || ""}
-
-        <span>${labels[key] || key}</span>
-
-      </a>
-    `)
-    .join("");
+  document.head.appendChild(iconLibrary);
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const homeSocials = document.getElementById("home-socials");
+
+  if (homeSocials) {
+    homeSocials.innerHTML = socialLinks();
+  }
+});
+
+
+
+
+
