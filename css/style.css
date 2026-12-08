@@ -1,20 +1,21 @@
-
-/* ======================================================
+/* ==========================================
    NHORJANENE BEAUTY
    Main Website Stylesheet
-====================================================== */
+========================================== */
 
 :root {
   --pink-bg: #fbe9ec;
   --pink-light: #fff2f3;
   --pink-blush: #f4cdd5;
-  --pink-dark: #a94766;
-  --pink-deep: #8c3654;
+  --pink-dark: #8c3654;
+  --pink-deep: #762a47;
   --rose-gold: #bd8b79;
   --beige: #f8efe8;
   --white: #ffffff;
-  --text: #432e38;
-  --muted: #806b73;
+  --text: #843953;
+  --muted: #8b405d;
+  --soft-pink-text: #f8bbd0;
+  --pale-pink-text: #ffe1ec;
   --border: #efd5dc;
   --shadow: 0 12px 34px rgba(116, 53, 75, .09);
   --radius: 18px;
@@ -45,11 +46,9 @@ body.no-scroll {
   overflow: hidden;
 }
 
-button,
-input,
-textarea,
-select {
+button, input, textarea, select {
   font: inherit;
+  color: var(--text);
 }
 
 button {
@@ -93,6 +92,12 @@ em {
 
 p {
   color: var(--muted);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 button:focus-visible,
@@ -181,7 +186,7 @@ select:focus-visible {
 }
 
 .btn-primary {
-  color: white;
+  color: var(--pale-pink-text);
   background: var(--pink-dark);
 }
 
@@ -208,11 +213,11 @@ select:focus-visible {
   width: 100%;
 }
 
-/* HEADER */
+/* HEADER AND NAVIGATION */
 
 .announcement-bar {
   background: var(--pink-dark);
-  color: white;
+  color: var(--pale-pink-text);
   text-align: center;
   padding: 8px 15px;
   font-size: .72rem;
@@ -250,7 +255,7 @@ select:focus-visible {
 }
 
 .brand-sub {
-  color: var(--rose-gold);
+  color: var(--muted);
   font-size: .64rem;
   font-weight: 700;
   letter-spacing: .32em;
@@ -309,7 +314,7 @@ select:focus-visible {
   top: 0;
   right: -4px;
   background: var(--pink-dark);
-  color: white;
+  color: var(--pale-pink-text);
   min-width: 19px;
   height: 19px;
   padding: 0 4px;
@@ -494,6 +499,8 @@ select:focus-visible {
   border-radius: 18px;
   overflow: hidden;
   transition: .3s;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-card:hover {
@@ -544,18 +551,21 @@ select:focus-visible {
 
 .photo-arrow:hover {
   background: var(--pink-dark);
-  color: white;
+  color: var(--pale-pink-text);
 }
 
 .product-body {
   padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-category {
   font-size: .67rem;
   text-transform: uppercase;
   letter-spacing: .12em;
-  color: var(--rose-gold);
+  color: var(--muted);
   font-weight: 700;
 }
 
@@ -569,6 +579,24 @@ select:focus-visible {
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 12px;
+}
+
+.product-short-description {
+  font-size: .82rem;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.sample-price {
+  display: block;
+  font-size: .68rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.mockup-label {
+  font-size: .68rem;
+  margin-bottom: 3px;
 }
 
 .shade-label {
@@ -609,12 +637,13 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  margin-top: auto;
 }
 
 .add-cart-btn {
   width: 100%;
   background: var(--pink-dark);
-  color: white;
+  color: var(--pale-pink-text);
   border: 0;
   padding: 12px;
   border-radius: 9px;
@@ -639,7 +668,7 @@ select:focus-visible {
   background: var(--pink-light);
 }
 
-/* PROMOTIONS */
+/* PROMOTIONAL BANNER */
 
 .promo-banner {
   min-height: 320px;
@@ -649,24 +678,24 @@ select:focus-visible {
   gap: 35px;
   border-radius: 25px;
   padding: 55px 70px;
-  color: white;
-  background: linear-gradient(125deg, #a94766, #d28f9e);
+  color: var(--pale-pink-text);
+  background: linear-gradient(125deg, #762a47, #914363);
   overflow: hidden;
 }
 
 .promo-banner .eyebrow,
-.promo-banner em {
-  color: #ffe8ed;
+.promo-banner em,
+.promo-banner p {
+  color: var(--pale-pink-text);
 }
 
 .promo-banner p {
-  color: #fff0f2;
   margin: 15px 0 25px;
 }
 
 .promo-decoration {
   font: 700 9rem var(--heading-font);
-  color: #ffffff35;
+  color: #f8bbd057;
   white-space: nowrap;
 }
 
@@ -675,7 +704,7 @@ select:focus-visible {
   vertical-align: top;
 }
 
-/* BENEFITS */
+/* BENEFITS AND HOMEPAGE SOCIAL SECTION */
 
 .benefits-grid,
 .values-grid {
@@ -740,7 +769,7 @@ select:focus-visible {
   padding: 65px 0;
 }
 
-/* ABOUT US AND TEAM PICTURE */
+/* ABOUT US */
 
 .two-column {
   display: grid;
@@ -817,7 +846,7 @@ select:focus-visible {
 }
 
 .value-item > span {
-  color: var(--rose-gold);
+  color: var(--muted);
   font-weight: 700;
   font-size: .85rem;
 }
@@ -888,7 +917,7 @@ select:focus-visible {
   margin-bottom: 12px;
 }
 
-/* PRODUCT CATALOG */
+/* PRODUCT CATALOGUE */
 
 .shop-section {
   padding-top: 55px;
@@ -953,8 +982,22 @@ select:focus-visible {
 .filter-btn.active,
 .filter-btn:hover {
   background: var(--pink-dark);
-  color: white;
+  color: var(--pale-pink-text);
   border-color: var(--pink-dark);
+}
+
+.legacy-filters {
+  margin-top: -28px;
+  margin-bottom: 20px;
+}
+
+.legacy-filters .filter-btn {
+  font-weight: 500;
+}
+
+.catalog-notice {
+  font-size: .8rem;
+  margin-bottom: 22px;
 }
 
 .catalog-heading {
@@ -1046,19 +1089,24 @@ select:focus-visible {
   margin: 40px 0 20px;
 }
 
-/* SOCIAL MEDIA BUTTONS AND ICONS */
+/* SOCIAL MEDIA ICONS AND BUTTONS */
 
-.social-links {
+.social-links,
+.footer-social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
+}
+
+.social-links a,
+.footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .social-links a {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: 8px;
   padding: 12px 16px;
   background: white;
   color: var(--text);
@@ -1069,39 +1117,58 @@ select:focus-visible {
   transition: .3s ease;
 }
 
-.social-links i {
-  font-size: 1.2rem;
+.social-links a,
+.footer-social-links a,
+.beauty-social-button {
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
 }
 
-/* Facebook */
+.social-links a span,
+.footer-social-links a span,
+.beauty-social-button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.social-links svg,
+.footer-social-links svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: block;
+}
+
+.social-links .fa-brands,
+.footer-social-links .fa-brands {
+  font-family: "Font Awesome 6 Brands" !important;
+  font-weight: 400 !important;
+  font-size: 22px;
+  display: inline-block;
+  visibility: visible;
+  opacity: 1;
+}
 
 .social-facebook i {
   color: #1877F2;
 }
 
-/* Instagram */
-
 .social-instagram i {
   color: #E4405F;
 }
-
-/* YouTube */
 
 .social-youtube i {
   color: #FF0000;
 }
 
-/* TikTok */
-
 .social-tiktok i {
   color: #000000;
 }
 
-/* Social Media Hover Effects */
-
 .social-links a:hover {
   background: var(--pink-dark);
-  color: white;
+  color: var(--pale-pink-text);
   transform: translateY(-3px);
   box-shadow: var(--shadow);
 }
@@ -1161,47 +1228,66 @@ select:focus-visible {
 
 .site-footer {
   background: #482d39;
-  color: white;
+  color: var(--soft-pink-text);
   padding: 65px 0 25px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+  grid-template-columns: 1.25fr .8fr 1fr minmax(0, 1.55fr);
   gap: 35px;
 }
 
-.site-footer .brand-main {
-  color: white;
-}
-
+.site-footer .brand-main,
 .site-footer .brand-sub {
-  color: #e9b3bf;
+  color: var(--soft-pink-text);
 }
 
 .footer-description {
-  color: #d7bdc7;
+  color: var(--soft-pink-text);
   font-size: .85rem;
   margin-top: 20px;
   max-width: 280px;
 }
 
+.footer-column {
+  min-width: 0;
+}
+
 .footer-column h3 {
   font: 600 1.1rem var(--heading-font);
   margin-bottom: 20px;
+  color: var(--soft-pink-text);
 }
 
 .footer-column a,
 .footer-column p {
   display: block;
-  color: #e2ccd4;
+  color: var(--soft-pink-text);
   font-size: .82rem;
   margin-bottom: 11px;
   overflow-wrap: anywhere;
 }
 
 .footer-column a:hover {
-  color: white;
+  color: var(--pale-pink-text);
+  text-decoration: underline;
+}
+
+.footer-social-links {
+  flex-direction: column;
+  margin-top: 20px;
+  gap: 6px;
+}
+
+.footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--soft-pink-text);
+}
+
+.footer-social-links .social-tiktok i {
+  color: #ffffff;
 }
 
 .footer-bottom {
@@ -1212,11 +1298,11 @@ select:focus-visible {
 }
 
 .footer-bottom p {
-  color: #dec8d0;
+  color: var(--soft-pink-text);
   font-size: .75rem;
 }
 
-/* OVERLAYS */
+/* MODALS AND OVERLAYS */
 
 .overlay {
   position: fixed;
@@ -1290,7 +1376,7 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
-/* PRODUCT DETAILS MODAL */
+/* PRODUCT DETAILS */
 
 .detail-grid {
   display: grid;
@@ -1323,6 +1409,14 @@ select:focus-visible {
 
 .detail-grid .product-actions {
   margin-top: 25px;
+}
+
+.new-product-details {
+  margin: 16px 0;
+}
+
+.new-product-details h3 {
+  margin-bottom: 8px;
 }
 
 /* SHOPPING CART */
@@ -1410,6 +1504,11 @@ select:focus-visible {
   margin-top: 15px;
 }
 
+.sample-cart-note {
+  font-size: .8rem;
+  margin-bottom: 12px;
+}
+
 .empty-cart {
   text-align: center;
   padding: 50px 10px;
@@ -1469,7 +1568,7 @@ select:focus-visible {
   left: 50%;
   transform: translate(-50%, 20px);
   background: var(--pink-deep);
-  color: white;
+  color: var(--pale-pink-text);
   padding: 13px 25px;
   border-radius: 40px;
   z-index: 500;
@@ -1486,12 +1585,11 @@ select:focus-visible {
   transform: translate(-50%, 0);
 }
 
-/* ======================================================
-   RESPONSIVE DESIGN
-====================================================== */
+/* ==========================================
+   RESPONSIVE WEBSITE DESIGN
+========================================== */
 
 @media (max-width: 1050px) {
-
   .nav-links {
     gap: 15px;
   }
@@ -1507,7 +1605,7 @@ select:focus-visible {
   }
 
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .promo-decoration {
@@ -1519,10 +1617,9 @@ select:focus-visible {
   }
 }
 
-/* TABLET AND MOBILE */
+/* TABLET */
 
 @media (max-width: 760px) {
-
   .section {
     padding: 65px 0;
   }
@@ -1598,10 +1695,7 @@ select:focus-visible {
   }
 
   .info-grid,
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .services-grid,
   .steps-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1632,10 +1726,9 @@ select:focus-visible {
   }
 }
 
-/* SMALL MOBILE DEVICES */
+/* MOBILE */
 
 @media (max-width: 480px) {
-
   .container {
     width: 93%;
   }
@@ -1690,6 +1783,10 @@ select:focus-visible {
     font-size: .95rem;
   }
 
+  .product-short-description {
+    font-size: .75rem;
+  }
+
   .product-photo {
     aspect-ratio: 1 / 1.15;
   }
@@ -1739,12 +1836,21 @@ select:focus-visible {
     font-size: .73rem;
   }
 
+  .legacy-filters {
+    margin-top: -26px;
+  }
+
+  .catalog-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .contact-form-card {
     padding: 22px;
   }
 
   .social-links {
-    gap: 8px;
+    gap: 12px;
   }
 
   .social-links a {
@@ -1753,7 +1859,7 @@ select:focus-visible {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .page-hero {
@@ -1777,7 +1883,6 @@ select:focus-visible {
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -1787,58 +1892,119 @@ select:focus-visible {
   }
 }
 
-/* SOCIAL MEDIA ICONS */
+/* ==========================================
+   MEET OUR TEAM SECTION
+========================================== */
 
-.social-links,
-.footer-social-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.team-section {
+  background: linear-gradient(145deg, #fbe9ec, #fff2f3);
 }
 
-.social-links a,
-.footer-social-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1050px;
+  margin: 0 auto;
 }
 
-.social-links .fa-brands,
-.footer-social-links .fa-brands {
-  font-family: "Font Awesome 6 Brands" !important;
-  font-weight: 400 !important;
-  font-size: 22px;
-  display: inline-block;
-  visibility: visible;
-  opacity: 1;
+.team-card {
+  background: #ffffff;
+  border: 1px solid #efd5dc;
+  border-radius: 22px;
+  padding: 14px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.social-facebook i {
-  color: #1877F2;
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(140, 54, 84, .15);
 }
 
-.social-instagram i {
-  color: #E4405F;
+.team-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #f4cdd5;
 }
 
-.social-youtube i {
-  color: #FF0000;
+.team-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .5s ease;
 }
 
-.social-tiktok i {
-  color: #000000;
+.team-card:hover .team-image img {
+  transform: scale(1.04);
 }
 
-.footer-social-links {
-  flex-direction: column;
-  margin-top: 20px;
+.team-information {
+  padding: 24px 10px 18px;
 }
 
-.footer-social-links a {
-  color: #ffffff;
+.team-information h3 {
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  color: #843953;
+  margin-bottom: 8px;
 }
 
-.footer-social-links .social-tiktok i {
-  color: #ffffff;
+.team-information span {
+  color: #a94766;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
+.team-message {
+  text-align: center;
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #843953;
+  margin-top: 35px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  .team-grid {
+    gap: 16px;
+  }
+
+  .team-information h3 {
+    font-size: 1.2rem;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+    gap: 25px;
+  }
+
+  .team-card {
+    padding: 12px;
+  }
+
+  .team-information h3 {
+    font-size: 1.4rem;
+  }
+
+  .team-message {
+    font-size: 1rem;
+  }
+
+}
