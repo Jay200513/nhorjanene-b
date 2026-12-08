@@ -1,5 +1,5 @@
-
-<!DOCTYPE html>
+<!DO
+TYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -21,10 +21,7 @@
       <div class="container centered">
         <span class="eyebrow">THE BEAUTY COLLECTION</span>
         <h1>Find Your Perfect <em>Glow.</em></h1>
-        <p>
-          Explore our cosmetics, discover beautiful shades,
-          and add your favorites to your beauty bag.
-        </p>
+        <p>Explore makeup, skincare, hair care, body care and more, and add your favorites to your beauty bag.</p>
       </div>
     </section>
 
@@ -34,16 +31,15 @@
         <div class="shop-toolbar">
           <div class="shop-search">
             <span aria-hidden="true">⌕</span>
-            <input
-              type="search"
-              id="catalog-search"
-              placeholder="Search makeup, lipstick, blush..."
-              aria-label="Search products"
-            >
+            <input type="search"
+                   id="catalog-search"
+                   placeholder="Search all beauty products..."
+                   aria-label="Search products">
           </div>
 
           <select id="sort-products" aria-label="Sort products">
             <option value="default">Featured</option>
+            <option value="newest">Newest</option>
             <option value="price-low">Price: Low to High</option>
             <option value="price-high">Price: High to Low</option>
             <option value="name">Name: A to Z</option>
@@ -52,29 +48,52 @@
 
         <div class="filter-buttons" id="category-filters">
           <button class="filter-btn active" data-category="all">
-            All Products
+            View All Products
           </button>
 
-          <button class="filter-btn" data-category="face">
-            Face Makeup
+          <button class="filter-btn" data-category="makeup">
+            Makeup
           </button>
 
-          <button class="filter-btn" data-category="eyes">
-            Eye Makeup
+          <button class="filter-btn" data-category="skincare">
+            Skincare
           </button>
 
-          <button class="filter-btn" data-category="lips">
-            Lip Products
+          <button class="filter-btn" data-category="hair-care">
+            Hair Care
           </button>
 
-          <button class="filter-btn" data-category="essentials">
-            Makeup Essentials
+          <button class="filter-btn" data-category="body-care">
+            Body Care
+          </button>
+
+          <button class="filter-btn" data-category="lip-care">
+            Lip Care
+          </button>
+
+          <button class="filter-btn" data-category="makeup-accessories">
+            Makeup Accessories
+          </button>
+
+          <button class="filter-btn" data-category="fragrance-self-care">
+            Fragrance &amp; Self-Care
           </button>
         </div>
 
+        <div class="filter-buttons legacy-filters" aria-label="Makeup subcategories">
+          <button class="filter-btn" data-category="face">Face Makeup</button>
+          <button class="filter-btn" data-category="eyes">Eye Makeup</button>
+          <button class="filter-btn" data-category="lips">Lip Products</button>
+          <button class="filter-btn" data-category="essentials">Makeup Essentials</button>
+        </div>
+
+        <p class="catalog-notice">
+          New collection prices are editable samples. New product images are illustrative packaging concepts; confirm actual product details before ordering.
+        </p>
+
         <div class="catalog-heading">
           <h2>Our Collection</h2>
-          <span id="product-count">18 products</span>
+          <span id="product-count" aria-live="polite">99 products</span>
         </div>
 
         <div id="all-products" class="product-grid"></div>
